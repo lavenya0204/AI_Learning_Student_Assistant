@@ -1,0 +1,231 @@
+:root {
+  --bg: #f2f6ff;
+  --surface: #ffffff;
+  --text: #13203a;
+  --muted: #54627a;
+  --primary: #1f7ae0;
+  --primary-strong: #0f5cc0;
+  --border: #d8e2f1;
+  --ok: #16885c;
+  --danger: #bf2f45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top left, #dcebff, #f6f9ff 48%, #ffffff);
+  color: var(--text);
+  font-family: "Segoe UI", "Poppins", "Trebuchet MS", sans-serif;
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.logoRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.logoIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3a8ef6, #1965cf);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.logoText {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.72rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: white;
+}
+
+.btnPrimary:hover {
+  background: var(--primary-strong);
+}
+
+.btnGhost {
+  background: #e8f0ff;
+  color: #114ea3;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(17, 42, 87, 0.06);
+}
+
+.input,
+.select {
+  width: 100%;
+  border: 1px solid #c8d4e6;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  background: white;
+  color: var(--text);
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  display: inline-block;
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.layout {
+  min-height: 100vh;
+}
+
+.dashboardShell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  border-right: 1px solid var(--border);
+  background: #f8fbff;
+  padding: 1rem;
+}
+
+.sidebar h3 {
+  margin: 0.5rem 0;
+}
+
+.mainPane {
+  padding: 1.25rem;
+}
+
+.sectionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+}
+
+.sectionItem {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+
+.sectionItem.active {
+  border-color: var(--primary);
+  background: #ecf4ff;
+}
+
+.subNav {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.subNav a {
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  color: #294464;
+}
+
+.subNav a.active {
+  background: #e7f0ff;
+  color: #113f84;
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.twoCol {
+  grid-template-columns: 1fr 1fr;
+}
+
+.msg {
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.msg.ok {
+  background: #e8f7ef;
+  color: #106843;
+}
+
+.msg.err {
+  background: #ffe9ee;
+  color: #9d1f37;
+}
+
+.tagPending {
+  color: #8a5b0b;
+  background: #fff5df;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.tagDone {
+  color: #0e6f49;
+  background: #e4f7ee;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .dashboardShell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+}
+

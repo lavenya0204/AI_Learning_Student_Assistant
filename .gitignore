@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+build
+coverage
+.DS_Store
+*.log
+.env
+.env.local
+apps/web/prisma/migrations
+apps/web/storage
+__pycache__
+*.pyc
+venv
+.venv
+

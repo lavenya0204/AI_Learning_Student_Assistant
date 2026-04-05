@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DocumentType {
+  SYLLABUS
+  PREVIOUS_QUESTIONS
+  TEACHER_MATERIAL
+}
+
+enum PlanStatus {
+  PENDING
+  DONE
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  sections     ExamSection[]
+  practiceQuestions PracticeQuestion[]
+  practiceAttempts  PracticeAttempt[]
+  notifications AppNotification[]
+}
+
+model ExamSection {
+  id            String          @id @default(cuid())
+  userId        String
+  title         String
+  examDate      DateTime?
+  subjectName   String?
+  dailyHours    Float?
+  studyContext  String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents     Document[]
+  topicPriority TopicPriority[]
+  studyPlan     StudyPlanItem[]
+  practiceQuestions PracticeQuestion[]
+  practiceAttempts  PracticeAttempt[]
+  notificationSetting NotificationSetting?
+  notifications AppNotification[]
+
+  @@unique([userId, title])
+}
+
+model Document {
+  id          String       @id @default(cuid())
+  sectionId   String
+  type        DocumentType
+  fileName    String
+  storagePath String
+  createdAt   DateTime     @default(now())
+  section     ExamSection  @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, type])
+}
+
+model TopicPriority {
+  id        String      @id @default(cuid())
+  sectionId String
+  topic     String
+  score     Float
+  frequency Int
+  createdAt DateTime    @default(now())
+  section   ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, score])
+}
+
+model StudyPlanItem {
+  id        String      @id @default(cuid())
+  sectionId String
+  date      DateTime
+  topic     String
+  hours     Float
+  status    PlanStatus  @default(PENDING)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  section   ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, date])
+}
+
+model PracticeQuestion {
+  id            String      @id @default(cuid())
+  userId        String
+  sectionId     String
+  topic         String
+  questionType  String
+  questionText  String
+  optionsJson   Json?
+  correctAnswer String
+  explanation   String
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section       ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  attempts      PracticeAttempt[]
+
+  @@index([sectionId, topic])
+}
+
+model PracticeAttempt {
+  id               String           @id @default(cuid())
+  userId           String
+  sectionId        String
+  questionId       String
+  topic            String
+  selectedAnswer   String
+  isCorrect        Boolean
+  scoreDelta       Int
+  createdAt        DateTime         @default(now())
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section          ExamSection      @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  question         PracticeQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([sectionId, createdAt])
+  @@index([sectionId, topic])
+}
+
+model NotificationSetting {
+  id                     String      @id @default(cuid())
+  sectionId              String      @unique
+  studyReminderEnabled   Boolean     @default(true)
+  sessionStartTime       String      @default("07:30")
+  sessionEndTime         String      @default("09:30")
+  pendingAlertEnabled    Boolean     @default(true)
+  pendingAlertTime       String      @default("20:00")
+  weakTopicWarningEnabled Boolean    @default(true)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+  section                ExamSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+}
+
+model AppNotification {
+  id           String      @id @default(cuid())
+  userId       String
+  sectionId    String?
+  type         String
+  title        String
+  message      String
+  dedupeKey    String?     @unique
+  scheduledFor DateTime?
+  readAt       DateTime?
+  createdAt    DateTime    @default(now())
+  user         User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  section      ExamSection? @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@index([sectionId, createdAt])
+}
